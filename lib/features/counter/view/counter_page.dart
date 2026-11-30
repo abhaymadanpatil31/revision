@@ -15,6 +15,9 @@ class CounterPage extends StatelessWidget {
         appBar: AppBar(title: Text("Counter App")),
         body: Center(
           child: BlocBuilder<CounterBloc, int>(
+            buildWhen: (context, count) {
+              return count % 2 == 0;
+            },
             builder: (context, count) {
               return Text(
                 "Counter Value: $count",
