@@ -1,5 +1,5 @@
-import "package:flutter_test/flutter_test.dart";
 import "package:bloc_test/bloc_test.dart";
+import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:topicrevision/features/movies/domain/entities/movie.dart";
 import "package:topicrevision/features/movies/domain/repositories/movie_repository.dart";
@@ -33,6 +33,28 @@ void main() {
         MovieSuccess([const Movie(id: 1, title: "Batman")]),
       ];
     },
+    verify: (_) {
+      verify(() => mockMovieRepository.getMovies()).called(1);
+    },
+  );
+
+  blocTest<MovieBloc, MovieState>(
+    'emits loading and failure when fetching movies fails',
+
+    build: () {
+      when(
+        () => mockMovieRepository.getMovies(),
+      ).thenAnswer((_) async => throw Exception('Server error'));
+
+      return movieBloc;
+    },
+
+    act: (bloc) {
+      bloc.add(MovieFetchRequested());
+    },
+
+    expect: () => [MovieLoading(), MovieFailure('Exception: Server error')],
+
     verify: (_) {
       verify(() => mockMovieRepository.getMovies()).called(1);
     },
