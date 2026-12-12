@@ -14,14 +14,14 @@ class MovieLoading extends MovieState {}
 
 class MovieSuccess extends MovieState {
   final List<Movie> movies;
-  MovieSuccess(this.movies);
+  const MovieSuccess(this.movies);
   @override
   List<Object?> get props => [movies];
 }
 
 class MovieFailure extends MovieState {
   final String message;
-  MovieFailure(this.message);
+  const MovieFailure(this.message);
   @override
   List<Object?> get props => [message];
 }
