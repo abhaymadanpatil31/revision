@@ -1,8 +1,12 @@
-import "package:flutter/material.dart";
-import 'package:flutter_bloc/flutter_bloc.dart' show Bloc;
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/bloc/app_bloc_observer.dart';
-import 'features/counter/view/counter_page.dart';
+import 'features/products/data/datasources/product_remote_data_source.dart';
+import 'features/products/data/repositories/product_repository_impl.dart';
+import 'features/products/presentation/bloc/product_bloc.dart';
+import 'features/products/presentation/pages/product_page.dart';
 
 void main() {
   Bloc.observer = AppBlocObserver();
@@ -20,7 +24,15 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
       ),
-      home: const CounterPage(),
+      home: BlocProvider(
+        create: (context) {
+          final dio = Dio();
+          final dataSource = ProductRemoteDataSource(dio);
+          final repository = ProductRepositoryImpl(dataSource);
+          return ProductBloc(repository);
+        },
+        child: const ProductPage(),
+      ),
     );
   }
 }
