@@ -11,7 +11,7 @@ class DioClient {
         receiveTimeout: const Duration(seconds: 15),
         sendTimeout: const Duration(seconds: 16),
         headers: {
-          "Contenet-Type": "application/json",
+          "Content-Type": "application/json",
           "accept": "application/json",
         },
         responseType: ResponseType.json,
