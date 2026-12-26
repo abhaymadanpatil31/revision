@@ -15,37 +15,42 @@ class GetxProductPage extends GetView<ProductController> {
         if (controller.errorMessage.isNotEmpty) {
           return Center(child: Text(controller.errorMessage.value));
         }
-        return GridView.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            childAspectRatio: 0.7,
-            crossAxisSpacing: 10,
-          ),
-          itemCount: controller.products.length,
-          itemBuilder: (context, index) {
-            final product = controller.products[index];
-
-            return Card(
-              child: Column(
-                children: [
-                  Expanded(
-                    child: Image.network(
-                      product.thumbnail,
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) {
-                        return const Icon(Icons.broken_image);
-                      },
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.all(8),
-                    child: Text(product.title, maxLines: 2),
-                  ),
-                  Text('\$${product.price}'),
-                ],
-              ),
-            );
+        return RefreshIndicator(
+          onRefresh: () async {
+            await controller.refreshProducts();
           },
+          child: GridView.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              childAspectRatio: 0.7,
+              crossAxisSpacing: 10,
+            ),
+            itemCount: controller.products.length,
+            itemBuilder: (context, index) {
+              final product = controller.products[index];
+
+              return Card(
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Image.network(
+                        product.thumbnail,
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) {
+                          return const Icon(Icons.broken_image);
+                        },
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(8),
+                      child: Text(product.title, maxLines: 2),
+                    ),
+                    Text('\$${product.price}'),
+                  ],
+                ),
+              );
+            },
+          ),
         );
       }),
     );

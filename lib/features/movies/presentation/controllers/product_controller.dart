@@ -6,6 +6,8 @@ class ProductController extends GetxController {
   final ProductRepository productRepository;
   ProductController(this.productRepository);
   final RxList<Product> products = <Product>[].obs;
+  RxString initialError = "".obs;
+  RxString refreshError = "".obs;
   final RxBool isLoading = false.obs;
   final RxBool isRefreshing = false.obs;
   final RxString errorMessage = "".obs;
@@ -18,11 +20,11 @@ class ProductController extends GetxController {
   Future<void> fetchProducts() async {
     try {
       isLoading.value = true;
-      errorMessage.value = "";
+      initialError.value = "";
       final result = await productRepository.getProducts();
       products.assignAll(result);
     } catch (e) {
-      errorMessage.value = e.toString();
+      initialError.value = e.toString();
     } finally {
       isLoading.value = false;
     }
@@ -31,11 +33,11 @@ class ProductController extends GetxController {
   Future<void> refreshProducts() async {
     try {
       isRefreshing.value = true;
-      errorMessage.value = "";
+      refreshError.value = "";
       final result = await productRepository.getProducts();
       products.assignAll(result);
     } catch (e) {
-      errorMessage.value = e.toString();
+      refreshError.value = e.toString();
     } finally {
       isLoading.value = false;
     }
